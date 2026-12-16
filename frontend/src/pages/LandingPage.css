@@ -1,0 +1,268 @@
+/* Landing "Revisão de Banca": tinta quente + ouro de editorial, serifada Fraunces. */
+.landing {
+  --lk-ink: #131009;
+  --lk-ink-2: #1c1710;
+  --lk-cream: #f3ecdd;
+  --lk-cream-dim: #b7ac93;
+  --lk-gold: #e2b04a;
+  --lk-gold-bright: #f4c964;
+  --lk-line: rgba(226, 176, 74, 0.28);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(900px 480px at 50% -8%, rgba(226, 176, 74, 0.16), transparent 62%),
+    radial-gradient(620px 380px at 88% 34%, rgba(226, 176, 74, 0.07), transparent 60%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 34px,
+      rgba(243, 236, 221, 0.025) 34px,
+      rgba(243, 236, 221, 0.025) 35px
+    ),
+    linear-gradient(180deg, var(--lk-ink-2) 0%, var(--lk-ink) 30%);
+  color: var(--lk-cream);
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--lk-line);
+  background: rgba(19, 16, 9, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.landing-logo {
+  color: var(--lk-cream);
+  font-family: 'Fraunces', 'Noto Emoji', Georgia, serif;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.landing-logo::after {
+  content: ' ✦';
+  color: var(--lk-gold);
+  font-size: 14px;
+  vertical-align: super;
+}
+
+.landing-nav-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.landing .btn-primary {
+  background: linear-gradient(180deg, var(--lk-gold-bright), var(--lk-gold));
+  color: #221a08;
+  border: none;
+  font-weight: 700;
+  box-shadow:
+    0 1px 0 rgba(255, 236, 190, 0.65) inset,
+    0 10px 28px rgba(226, 176, 74, 0.28);
+}
+
+.landing .btn-primary:hover {
+  background: linear-gradient(180deg, #ffd97e, var(--lk-gold-bright));
+  box-shadow:
+    0 1px 0 rgba(255, 236, 190, 0.8) inset,
+    0 14px 34px rgba(226, 176, 74, 0.4);
+}
+
+.landing .btn-ghost {
+  color: var(--lk-cream);
+  border-color: rgba(243, 236, 221, 0.35);
+}
+
+.landing .btn-ghost:hover {
+  border-color: var(--lk-gold);
+  color: var(--lk-gold-bright);
+}
+
+.landing-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 72px 24px 56px;
+  max-width: 780px;
+  margin: 0 auto;
+  gap: 22px;
+}
+
+.landing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 18px;
+  border: 1px solid var(--lk-line);
+  border-radius: 999px;
+  background: rgba(226, 176, 74, 0.08);
+  color: var(--lk-gold-bright);
+  font-family: 'JetBrains Mono', 'Noto Emoji', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.landing-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lk-gold-bright);
+  box-shadow: 0 0 0 0 rgba(244, 201, 100, 0.55);
+  animation: lk-pulse 2.2s ease-out infinite;
+}
+
+@keyframes lk-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 201, 100, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(244, 201, 100, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 201, 100, 0);
+  }
+}
+
+.landing-hero h1 {
+  margin: 0;
+  font-family: 'Fraunces', 'Noto Emoji', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(36px, 7vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--lk-cream);
+}
+
+.landing-accent {
+  font-style: italic;
+  color: var(--lk-gold-bright);
+  text-shadow: 0 0 26px rgba(226, 176, 74, 0.35);
+}
+
+.landing-subheadline {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--lk-cream-dim);
+  max-width: 560px;
+  margin: 0;
+}
+
+.landing-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.landing-marquee {
+  width: min(100%, 640px);
+  margin-top: 34px;
+  overflow: hidden;
+  border-top: 1px solid var(--lk-line);
+  border-bottom: 1px solid var(--lk-line);
+  padding: 12px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.landing-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lk-marquee 26s linear infinite;
+}
+
+.landing-marquee-copy {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.landing-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', 'Noto Emoji', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lk-cream-dim);
+}
+
+.landing-marquee-star {
+  color: var(--lk-gold);
+  font-size: 10px;
+}
+
+@keyframes lk-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-eyebrow-dot,
+  .landing-marquee-track {
+    animation: none;
+  }
+}
+
+.landing-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 20px 32px;
+  border-top: 1px solid var(--lk-line);
+  color: var(--lk-cream-dim);
+  font-family: 'JetBrains Mono', 'Noto Emoji', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.landing-footer nav {
+  display: flex;
+  gap: 20px;
+}
+
+.landing-footer a {
+  color: var(--lk-cream-dim);
+}
+
+.landing-footer a:hover {
+  color: var(--lk-gold-bright);
+}
+
+/* Correção mobile: hero não pode exceder a viewport (marquee empurra o min-width). */
+.landing {
+  overflow-x: clip;
+}
+
+.landing-hero {
+  width: 100%;
+  min-width: 0;
+}
+
+.landing-marquee {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.landing-cta {
+  max-width: 100%;
+}

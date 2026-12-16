@@ -1,0 +1,24 @@
+target/
+frontend/node_modules/
+frontend/dist/
+frontend/.mvn-node/
+frontend/.vercel/
+data/
+
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+*.class
+*.log
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Configuracoes locais de IDE (IntelliJ run configurations)
+.run/

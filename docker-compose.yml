@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-pentefino}
+      POSTGRES_USER: ${DATABASE_USERNAME:-pentefino}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?defina DATABASE_PASSWORD no .env, não use um valor fixo}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pentefino-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME:-pentefino} -d ${DATABASE_NAME:-pentefino}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Servidor SMTP de desenvolvimento: captura e-mails sem enviá-los de verdade.
+  # Interface web em http://localhost:8025 para ler o link de verificação/reset.
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  pentefino-postgres-data:

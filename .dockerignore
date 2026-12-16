@@ -1,0 +1,12 @@
+.git
+.github
+.idea
+.env
+.env.*
+data
+frontend/node_modules
+frontend/dist
+frontend/.mvn-node
+frontend/.env*
+target
+*.iml

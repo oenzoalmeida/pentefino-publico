@@ -1,0 +1,23 @@
+name: Varredura de segredos
+
+# Auditoria v4 (item 13): gitleaks 8.21.2 (mesma versão usada na auditoria)
+# sobre todo o histórico. Falha o pipeline se aparecer segredo.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (histórico completo)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks git --log-opts=--all --redact --verbose .

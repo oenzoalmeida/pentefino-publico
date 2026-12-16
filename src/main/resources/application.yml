@@ -1,0 +1,113 @@
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+  tomcat:
+    max-swallow-size: 22MB
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: ${SESSION_COOKIE_SAME_SITE:lax}
+        secure: ${SESSION_COOKIE_SECURE:false}
+
+management:
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  health:
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: pentefino
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:pentefino}}
+    username: ${DATABASE_USERNAME:pentefino}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  session:
+    timeout: 8h
+    jdbc:
+      initialize-schema: always
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:false}
+          starttls:
+            enable: ${SMTP_STARTTLS_ENABLED:false}
+    ssl:
+      enabled: ${SMTP_SSL_ENABLED:false}
+
+app:
+  public-url: ${PUBLIC_URL:http://localhost:8080}
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:8080}
+  # Mesmo domínio: vazio (padrão, comportamento atual). SPA em outro domínio (ex.: Cloudflare Pages): None
+  csrf-cookie-same-site: ${CSRF_COOKIE_SAME_SITE:}
+  mail-from: ${MAIL_FROM:no-reply@localhost}
+  metrics-token: ${METRICS_TOKEN:}
+  security:
+    rate-limit:
+      enabled: ${RATE_LIMIT_ENABLED:true}
+      requests-per-window: ${RATE_LIMIT_REQUESTS_PER_WINDOW:60}
+      account-requests-per-window: ${RATE_LIMIT_ACCOUNT_REQUESTS_PER_WINDOW:10}
+      window-seconds: ${RATE_LIMIT_WINDOW_SECONDS:60}
+  bootstrap-users:
+    enabled: ${BOOTSTRAP_USERS_ENABLED:false}
+    admin-email: ${ADMIN_EMAIL:}
+    admin-password: ${ADMIN_PASSWORD:}
+    client-email: ${CLIENT_EMAIL:}
+    client-password: ${CLIENT_PASSWORD:}
+  storage:
+    provider: ${STORAGE_PROVIDER:filesystem}
+    root: ${STORAGE_ROOT:./data/documents}
+    s3:
+      endpoint: ${S3_ENDPOINT:}
+      bucket: ${S3_BUCKET:}
+      region: ${S3_REGION:auto}
+      access-key: ${S3_ACCESS_KEY:}
+      secret-key: ${S3_SECRET_KEY:}
+  audit:
+    max-file-bytes: 20971520
+    max-pages: 200
+    max-extracted-chars: 1000000
+    retention-days: 30
+  worker:
+    poll-interval-ms: 2000
+    stale-after-seconds: 900
+    stale-check-interval-ms: 60000
+  retention:
+    sweep-cron: "0 0 3 * * *"
+  ai:
+    provider: ${AI_PROVIDER:gemini}
+    retry:
+      max-attempts: ${AI_RETRY_MAX_ATTEMPTS:3}
+      backoff-ms: ${AI_RETRY_BACKOFF_MS:1000}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.5-flash}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+      timeout-seconds: 90
+      connect-timeout-seconds: 10
+      max-input-chars: 100000

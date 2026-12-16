@@ -1,0 +1,16 @@
+# PenteFino — ferramenta interna de auditoria de documentos.
+# Áreas públicas: landing page e páginas legais. Tudo que exige sessão
+# (dashboard, auditorias, admin) e a API não devem ser indexados.
+User-agent: *
+Allow: /$
+Allow: /termos
+Allow: /privacidade
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /auditoria
+Disallow: /admin
+Disallow: /login
+Disallow: /cadastro
+Disallow: /esqueci-a-senha
+Disallow: /redefinir-senha
+Disallow: /confirmar-email

@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:pentefino;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  session:
+    jdbc:
+      initialize-schema: always
+  mail:
+    host: localhost
+    port: 2526
+app:
+  cors-allowed-origins: http://localhost:8080
+  metrics-token: test-metrics-secret
+  security:
+    rate-limit:
+      enabled: false
+  storage:
+    root: ${java.io.tmpdir}/pentefino-test-documents
+  worker:
+    poll-interval-ms: 200
+  ai:
+    provider: fake
